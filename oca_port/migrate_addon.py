@@ -94,8 +94,11 @@ class MigrateAddon(Output):
                 if self.app.output:
                     return False, self._render_output(self.app.output, self._results)
             return False, None
+
         # At this stage, the addon could be migrated
-        self._detect_existing_pr()
+        if self.app.detect_existing_pr:
+            self._detect_existing_pr()
+
         if self.app.non_interactive or self.app.dry_run:
             msg = (
                 f"ℹ️  {bc.BOLD}{self.app.source.addon}{bc.END} can be migrated "

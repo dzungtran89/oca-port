@@ -118,6 +118,11 @@ from ..utils.misc import bcolors as bc
     default=True,
     help="Run odoo-module-migrator after porting.",
 )
+@click.option(
+    "--detect-existing-pr/--no-detect-existing-pr",
+    default=True,
+    help="Detect existing Pull Requests before porting.",
+)
 @click.option("--no-cache", is_flag=True, help="Disable user's cache.")
 @click.option("--clear-cache", is_flag=True, help="Clear the user's cache.")
 @click.option(
@@ -142,6 +147,7 @@ def main(
     fetch: bool,
     pre_commit: bool,
     module_migration: bool,
+    detect_existing_pr: bool,
     no_cache: bool,
     clear_cache: bool,
     dry_run: bool,
@@ -179,6 +185,7 @@ def main(
             fetch=fetch,
             pre_commit=pre_commit,
             module_migration=module_migration,
+            detect_existing_pr=detect_existing_pr,
             no_cache=no_cache,
             clear_cache=clear_cache,
             dry_run=dry_run,
